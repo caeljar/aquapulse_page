@@ -17,11 +17,11 @@ export default function Footer() {
           <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
         </p>
         <p>
-          <a href={site.social.instagram} rel="noopener">
+          <a href={site.social.instagram} target='_blank' rel="noopener noreferrer">
             Instagram
           </a>{' '}
           ·{' '}
-          <a href={site.social.facebook} rel="noopener">
+          <a href={site.social.facebook} target='_blank' rel="noopener noreferrer">
             Facebook
           </a>{' '}
           · <a href="/aviso-de-privacidad/">{site.privacyLabel}</a>
