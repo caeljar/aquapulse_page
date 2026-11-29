@@ -1,12 +1,18 @@
 import FaqItem from './FaqItem';
-import { faqs } from '@/data/faqs';
+import { useContent } from '@/context/ContentContext';
 
 export default function Faq() {
+  const { home } = useContent();
+  const { faq } = home;
+
   return (
     <section className="sky faq pt-s" id="preguntas">
       <div className="wrap">
-        <h2>Preguntas frecuentes sobre las clases de natación</h2>
-        {faqs.map((f) => <FaqItem key={f.q} {...f} />)}
+        <h2>{faq.title}</h2>
+        {faq.intro && <p>{faq.intro}</p>}
+        {faq.faqs.map((f) => (
+          <FaqItem key={f._key ?? f.q} {...f} />
+        ))}
       </div>
     </section>
   );

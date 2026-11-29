@@ -1,13 +1,30 @@
-import { site } from '@/data/site';
+import { useContent } from '@/context/ContentContext';
 
 export default function Footer() {
+  const { site } = useContent();
+
   return (
     <footer className="site">
       <div className="wrap">
-        <p><strong>{site.name}</strong><br />Clases de natación para niños y adultos mayores en Lindavista, CDMX.</p>
-        <p>{site.address.street}, Lindavista, Gustavo A. Madero<br /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
         <p>
-          <a href={site.social.instagram} rel="noopener">Instagram</a> · <a href={site.social.facebook} rel="noopener">Facebook</a> · <a href="/aviso-de-privacidad/">Privacidad</a>
+          <strong>{site.name}</strong>
+          <br />
+          {site.footerDescription}
+        </p>
+        <p>
+          {site.address.street}, {site.address.locality}
+          <br />
+          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </p>
+        <p>
+          <a href={site.social.instagram} rel="noopener">
+            Instagram
+          </a>{' '}
+          ·{' '}
+          <a href={site.social.facebook} rel="noopener">
+            Facebook
+          </a>{' '}
+          · <a href="/aviso-de-privacidad/">{site.privacyLabel}</a>
         </p>
       </div>
     </footer>

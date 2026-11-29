@@ -1,14 +1,24 @@
 import ProgramCard from './ProgramCard';
-import { programs } from '@/data/programs';
+import { useContent } from '@/context/ContentContext';
 
 export default function Programs() {
+  const { home } = useContent();
+  const { programs } = home;
+
   return (
     <section className="sky pt-s" id="programas">
       <div className="wrap">
-        <h2>Programas de natación para niños y adultos mayores</h2>
-        <p>Grupos por edad y nivel. Si no sabes cuál elegir, te orientamos en la clase muestra.</p>
+        <h2>{programs.title}</h2>
+        <p>{programs.intro}</p>
         <div className="cards">
-          {programs.map((p, i) => <ProgramCard key={p.title} program={p} index={i} />)}
+          {programs.programs.map((p, i) => (
+            <ProgramCard
+              key={p._key ?? p.title}
+              program={p}
+              index={i}
+              ctaLabel={programs.cardCta}
+            />
+          ))}
         </div>
       </div>
     </section>

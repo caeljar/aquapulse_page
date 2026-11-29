@@ -1,17 +1,20 @@
 import Reveal from '@/components/ui/Reveal';
-import { site } from '@/data/site';
+import { useContent } from '@/context/ContentContext';
 
 export default function TrustBar() {
-  const items = [
-    [`${site.rating.value} ★ en Google`, `${site.rating.count} opiniones de familias`],
-    ['Clase muestra gratis', 'Sin compromiso'],
-    ['Respuesta en 30 min', 'Recepción en horario de atención'],
-  ];
+  const { home } = useContent();
+  const { trust } = home;
+
   return (
-    <section className="trust" aria-label="Por qué elegirnos">
+    <section className="trust" aria-label={trust.title}>
       <div className="wrap">
         <ul>
-          {items.map(([t, s], i) => <Reveal as="li" i={i} key={t}><b>{t}</b>{s}</Reveal>)}
+          {trust.items.map((item, i) => (
+            <Reveal as="li" i={i} key={item._key ?? item.title}>
+              <b>{item.title}</b>
+              {item.subtitle}
+            </Reveal>
+          ))}
         </ul>
       </div>
     </section>

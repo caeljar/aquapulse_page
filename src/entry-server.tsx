@@ -2,12 +2,20 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { localBusinessSchema } from '@/lib/schema';
-import { site } from '@/data/site';
+import { fetchLandingContent } from '@/lib/content';
 
-export const siteUrl = site.url;
-export function render() {
+export async function render() {
+  const content = await fetchLandingContent();
   return {
-    html: renderToString(<StrictMode><App /></StrictMode>),
-    jsonLd: JSON.stringify(localBusinessSchema()),
+    html: renderToString(
+      <StrictMode>
+        <App initialContent={content} />
+      </StrictMode>,
+    ),
+    jsonLd: JSON.stringify(localBusinessSchema(content)),
+    content,
+    siteUrl: content.site.url.replace(/\/+$/, ''),
+    seo: content.site.seo,
+    siteName: content.site.name,
   };
 }

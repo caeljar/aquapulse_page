@@ -1,22 +1,77 @@
+import { Fragment, type ReactNode } from 'react';
 import Reveal from '@/components/ui/Reveal';
+import { useContent } from '@/context/ContentContext';
+import type { PortableTextBlock, PortableTextMarkDef } from '@/types';
 
-const values = [
-  ['Ambiente familiar', 'Un lugar cercano donde todos te conocen por tu nombre.'],
-  ['Atención por nivel', 'Grupos organizados por edad y avance. [Confirmar tamaño de grupo.]'],
-  ['AquaBienestar', 'Un programa pensado para los adultos mayores, a su ritmo.'],
-];
+function renderSpan(
+  text: string,
+  marks: string[] = [],
+  markDefs: PortableTextMarkDef[] = [],
+  key: string,
+): ReactNode {
+  return marks.reduce<ReactNode>((acc, mark) => {
+    if (mark === 'strong') return <strong key={`${key}-strong`}>{acc}</strong>;
+    if (mark === 'em') return <em key={`${key}-em`}>{acc}</em>;
+    const def = markDefs.find((d) => d._key === mark);
+    if (def?._type === 'link' && def.href) {
+      return (
+        <a key={`${key}-link`} href={def.href} rel="noopener noreferrer">
+          {acc}
+        </a>
+      );
+    }
+    return acc;
+  }, text);
+}
+
+function renderPortableBlock(block: PortableTextBlock, idx: number): ReactNode {
+  const key = block._key ?? `block-${idx}`;
+  const children = (block.children ?? []).map((span, sIdx) => (
+    <Fragment key={span._key ?? `${key}-span-${sIdx}`}>
+      {renderSpan(span.text ?? '', span.marks, block.markDefs, `${key}-${sIdx}`)}
+    </Fragment>
+  ));
+
+  switch (block.style) {
+    case 'h3':
+      return <h3 key={key}>{children}</h3>;
+    case 'h4':
+      return <h4 key={key}>{children}</h4>;
+    case 'blockquote':
+      return <blockquote key={key}>{children}</blockquote>;
+    default:
+      return <p key={key}>{children}</p>;
+  }
+}
 
 export default function About() {
+  const { home } = useContent();
+  const { about } = home;
+
   return (
     <section className="about pt-s" id="nosotros">
       <div className="wrap">
         <Reveal>
-          <h2>Club Azulejo, escuela de natación en Lindavista</h2>
-          <p>[Historia del club: cuándo nació, quién lo fundó y qué lo mueve. Texto pendiente del cliente.]</p>
-          <p>Enseñamos natación a niños y adultos mayores de la colonia Lindavista y de toda la alcaldía Gustavo A. Madero.</p>
+          <h2>{about.title}</h2>
+          {about.body && about.body.length > 0
+            ? about.body.map((block, i) => renderPortableBlock(block, i))
+            : about.fallbackParagraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          {about.imageUrl && (
+            <img
+              className="about-img"
+              src={about.imageUrl}
+              alt={about.imageAlt || about.title}
+              loading="lazy"
+            />
+          )}
         </Reveal>
         <ul className="vals">
-          {values.map(([t, d], i) => <Reveal as="li" i={i} key={t}><b>{t}</b>{d}</Reveal>)}
+          {about.values.map((v, i) => (
+            <Reveal as="li" i={i} key={v._key ?? v.title}>
+              <b>{v.title}</b>
+              {v.description}
+            </Reveal>
+          ))}
         </ul>
       </div>
     </section>

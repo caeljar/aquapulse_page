@@ -16,9 +16,22 @@ import '@/styles/contact.css';
 import '@/styles/footer.css';
 import '@/styles/motion.css';
 import App from './App';
+import type { LandingContent } from '@/types';
+
+declare global {
+  interface Window {
+    __INITIAL_DATA__?: LandingContent;
+  }
+}
 
 const root = document.getElementById('root')!;
-const app = <StrictMode><App /></StrictMode>;
+const initialContent = window.__INITIAL_DATA__;
+const app = (
+  <StrictMode>
+    <App initialContent={initialContent} />
+  </StrictMode>
+);
+
 // Si el HTML fue prerenderizado en el build, se hidrata; en desarrollo se monta normal.
 if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);
