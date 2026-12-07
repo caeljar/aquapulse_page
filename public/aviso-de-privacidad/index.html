@@ -1,2 +1,306 @@
-<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Aviso de privacidad | Club Azulejo</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:760px;margin:3rem auto;padding:0 1rem"><h1>Aviso de privacidad</h1><p>[Pegar aquí el aviso de privacidad del Club Azulejo.]</p><p><a href="/">Volver al inicio</a></p></body></html>
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#14335f" />
+  <title>Aviso de privacidad | Club Azulejo Escuela de Natación</title>
+  <link rel="icon" type="image/png" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #14335f;
+      --blue: #1d4b8f;
+      --coral: #e8532f;
+      --sky: #eaf2fa;
+      --ink: #14233c;
+      --line: #d5e2f0;
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 60'%3E%3Cpath d='M0 30Q37.5 0 75 30T150 30V60H0Z'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 400 1.0625rem/1.65 Figtree, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--sky);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(820px, 92%);
+      margin-inline: auto;
+      position: relative;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(820px 340px at 85% 10%, #24569f 0, transparent 70%), var(--navy);
+      color: #fff;
+      padding: clamp(2.5rem, 6vw, 4rem) 0 5.2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 1.4rem;
+      transition: color .2s ease;
+    }
+
+    .brand:hover {
+      color: #fff;
+    }
+
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      margin: 0 0 .5em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      color: #fff;
+    }
+
+    h1::before {
+      content: "";
+      display: block;
+      width: 68px;
+      height: 8px;
+      border-radius: 8px;
+      margin-bottom: .9rem;
+      background: linear-gradient(90deg, var(--coral) 50%, #fff 0) 0 0 / 24px 100%;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #dce8f7;
+      max-width: 60ch;
+    }
+
+    .wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 52px;
+      overflow: hidden;
+    }
+
+    .wave::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--sky);
+      -webkit-mask: var(--wave) repeat-x bottom / 150px 52px;
+      mask: var(--wave) repeat-x bottom / 150px 52px;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0 4rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(1.6rem, 4vw, 2.8rem);
+      box-shadow: 0 18px 40px rgba(20, 51, 95, .08);
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      color: var(--blue);
+      margin-top: 2rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .note-box {
+      background: var(--sky);
+      border-left: 5px solid var(--coral);
+      border-radius: 0 16px 16px 0;
+      padding: .95rem 1.2rem;
+      margin: 1rem 0 0;
+      font-weight: 500;
+    }
+
+    ul {
+      margin: .5rem 0 1.2rem;
+      padding-left: 1.3rem;
+      display: grid;
+      gap: .55rem;
+    }
+
+    li::marker {
+      color: var(--coral);
+    }
+
+    .mail {
+      color: var(--coral);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .mail:hover {
+      color: var(--navy);
+    }
+
+    .meta-footer {
+      margin-top: 2.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .updated {
+      margin: 0;
+      font-size: .95rem;
+      color: var(--ink);
+      opacity: .78;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .8rem 1.5rem;
+      border-radius: 999px;
+      font: 700 1rem Figtree, sans-serif;
+      text-decoration: none;
+      background: var(--coral);
+      color: #fff;
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      background: #d8431f;
+      box-shadow: 0 10px 22px rgba(20, 51, 95, .22);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #dce8f7;
+      text-align: center;
+      padding: 1.4rem 0;
+      font-size: .92rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="brand" href="/">← Club Azulejo Escuela de Natación</a>
+      <h1>Aviso de privacidad</h1>
+      <p class="subtitle">Información sobre el cuidado y tratamiento de tus datos personales.</p>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="card">
+        <p class="lead">
+          <strong>Luis Fernando Gómez Cortés</strong> (operando comercialmente como
+          <strong>Club Azulejo Escuela de Natación</strong>), con domicilio en Pernambuco 790,
+          Colonia Lindavista, C.P. 07300, Alcaldía Gustavo A. Madero, Ciudad de México, es
+          responsable del tratamiento de los datos personales que nos proporciones a través de
+          nuestro sitio web, correo electrónico o WhatsApp.
+        </p>
+
+        <h2>¿Qué datos recabamos?</h2>
+        <p>
+          Únicamente datos de identificación y contacto: nombre completo, número telefónico
+          (WhatsApp), correo electrónico y edad de la persona interesada en tomar clases.
+        </p>
+        <p class="note-box">
+          No recabamos datos personales sensibles a través de este sitio web.
+        </p>
+
+        <h2>¿Para qué usamos tus datos?</h2>
+        <p>Tus datos serán utilizados exclusivamente para:</p>
+        <ul>
+          <li>Atender dudas y solicitudes de información sobre clases, horarios y costos.</li>
+          <li>Agendar clases muestra o recorridos por las instalaciones.</li>
+          <li>Dar seguimiento a procesos de inscripción.</li>
+        </ul>
+
+        <h2>Transferencia de datos</h2>
+        <p>
+          Tus datos personales no serán vendidos ni compartidos con terceros para fines
+          publicitarios (sujeto a las políticas de privacidad de las plataformas de mensajería y
+          contacto externas utilizadas).
+        </p>
+
+        <h2>Derechos ARCO</h2>
+        <p>
+          Puedes solicitar en cualquier momento el acceso, rectificación, cancelación u oposición
+          (Derechos ARCO) respecto al uso de tus datos enviando un correo a
+          <a class="mail" href="mailto:clubazulejo@gmail.com?subject=Derechos%20ARCO">clubazulejo@gmail.com</a>
+          con el asunto &ldquo;Derechos ARCO&rdquo;.
+        </p>
+
+        <div class="meta-footer">
+          <p class="updated">Última actualización: Diciembre de 2026.</p>
+          <a class="btn" href="/">← Volver al inicio</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Club Azulejo Escuela de Natación · Pernambuco 790, Col. Lindavista, CDMX</p>
+    </div>
+  </footer>
+</body>
+</html>
