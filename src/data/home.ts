@@ -3,6 +3,7 @@ import { programs } from '@/data/programs';
 import { mainOffer, otherOffers } from '@/data/offers';
 import { testimonials } from '@/data/testimonials';
 import { faqs } from '@/data/faqs';
+import { fallbackAlbums } from '@/data/albums';
 import type { HomeContent, LandingContent, SiteConfig } from '@/types';
 
 const DEFAULT_SEO_URL = 'https://www.clubazulejo.com';
@@ -96,6 +97,17 @@ export const defaultHomeContent: HomeContent = {
     mainOffer: { _key: 'offer-main', ...mainOffer, isMain: true },
     otherOffers: otherOffers.map((o, i) => ({ _key: `offer-${i}`, ...o })),
   },
+  gallery: {
+    title: 'Eventos en el Club Azulejo',
+    intro:
+      'Navidad, Día de Muertos, Amor y Amistad y nuestras muestras en la alberca: revive los momentos que compartimos en familia.',
+    stripTitle: 'Así se vive un evento',
+    viewLabel: 'Ver álbum',
+    showAllLabel: 'Ver todos los álbumes',
+    showLessLabel: 'Ver menos',
+    maxAlbums: 3,
+    highlightCount: 8,
+  },
   testimonials: {
     title: 'Lo que dicen las familias del Club Azulejo',
     ratingSuffix: 'opiniones en Google',
@@ -158,4 +170,5 @@ export const defaultHomeContent: HomeContent = {
 export const defaultLandingContent: LandingContent = {
   site: defaultSiteConfig,
   home: defaultHomeContent,
+  albums: fallbackAlbums,
 };

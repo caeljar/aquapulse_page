@@ -240,12 +240,45 @@ export interface ContactContent {
   whatsappCta: string;
 }
 
+export type Season = 'amor-amistad' | 'dia-de-muertos' | 'navidad' | 'otro';
+
+export interface AlbumPhoto {
+  _key?: string;
+  url?: string;
+  alt?: string;
+  w?: number;
+  h?: number;
+}
+
+export interface Album {
+  _id: string;
+  title: string;
+  season: Season;
+  year: number;
+  date?: string;
+  description?: string;
+  cover?: AlbumPhoto;
+  photos: AlbumPhoto[];
+}
+
+export interface GallerySection {
+  title: string;
+  intro: string;
+  stripTitle: string;
+  viewLabel: string;
+  showAllLabel: string;
+  showLessLabel: string;
+  maxAlbums: number;
+  highlightCount: number;
+}
+
 export interface HomeContent {
   hero: HeroContent;
   trust: TrustContent;
   facilities: FacilitiesContent;
   programs: ProgramsContent;
   offers: OffersContent;
+  gallery: GallerySection;
   testimonials: TestimonialsContent;
   about: AboutContent;
   faq: FaqContent;
@@ -255,4 +288,5 @@ export interface HomeContent {
 export interface LandingContent {
   site: SiteConfig;
   home: HomeContent;
+  albums: Album[];
 }

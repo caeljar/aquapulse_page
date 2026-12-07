@@ -16,7 +16,8 @@ export const site = {
 };
 export const nav = [
   { href: '#instalaciones', label: 'Instalaciones' }, { href: '#programas', label: 'Programas' },
-  { href: '#ofertas', label: 'Ofertas' }, { href: '#opiniones', label: 'Opiniones' },
+  { href: '#ofertas', label: 'Ofertas' }, { href: '#eventos', label: 'Eventos' },
+  { href: '#opiniones', label: 'Opiniones' },
   { href: '#nosotros', label: 'Nosotros' }, { href: '#preguntas', label: 'Preguntas' },
 ];
 export const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;

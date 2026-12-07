@@ -1,7 +1,9 @@
-import { defaultHomeContent, defaultSiteConfig } from '@/data/home';
+import { defaultHomeContent, defaultLandingContent, defaultSiteConfig } from '@/data/home';
 import { buildImageUrl, LANDING_QUERY, sanityClient } from '@/lib/sanity';
 import type {
   AboutValue,
+  Album,
+  AlbumPhoto,
   FacilityPhoto,
   FaqEntry,
   HomeContent,
@@ -11,6 +13,7 @@ import type {
   PortableTextBlock,
   Program,
   SanityImageField,
+  Season,
   SiteConfig,
   Testimonial,
   TrustItem,
@@ -82,6 +85,16 @@ interface RawHomePage {
     intro?: string | null;
     offers?: Array<Partial<Offer>> | null;
   } | null;
+  gallery?: {
+    title?: string | null;
+    intro?: string | null;
+    stripTitle?: string | null;
+    viewLabel?: string | null;
+    showAllLabel?: string | null;
+    showLessLabel?: string | null;
+    maxAlbums?: number | null;
+    highlightCount?: number | null;
+  } | null;
   testimonials?: {
     title?: string | null;
     ratingSuffix?: string | null;
@@ -119,9 +132,29 @@ interface RawHomePage {
   } | null;
 }
 
+interface RawAlbumPhoto {
+  _key?: string | null;
+  alt?: string | null;
+  url?: string | null;
+  w?: number | null;
+  h?: number | null;
+}
+
+interface RawAlbum {
+  _id?: string | null;
+  title?: string | null;
+  season?: string | null;
+  year?: number | null;
+  date?: string | null;
+  description?: string | null;
+  cover?: RawAlbumPhoto | null;
+  photos?: Array<RawAlbumPhoto | null> | null;
+}
+
 export interface RawSanityLanding {
   site?: RawSiteSettings | null;
   home?: RawHomePage | null;
+  albums?: Array<RawAlbum | null> | null;
 }
 
 function str(value: string | null | undefined, fallback: string): string {
@@ -134,6 +167,59 @@ function optStr(value: string | null | undefined): string | undefined {
 
 function num(value: number | null | undefined, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+function clampedInt(
+  value: number | null | undefined,
+  fallback: number,
+  min: number,
+  max: number,
+): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+const VALID_SEASONS = new Set<Season>(['amor-amistad', 'dia-de-muertos', 'navidad', 'otro']);
+
+function normalizeSeason(value: string | null | undefined): Season {
+  return value && VALID_SEASONS.has(value as Season) ? (value as Season) : 'otro';
+}
+
+function normalizeAlbumPhoto(raw: RawAlbumPhoto | null | undefined, index?: number): AlbumPhoto | null {
+  const url = optStr(raw?.url);
+  if (!url) return null;
+  return {
+    _key: optStr(raw?._key) ?? (index !== undefined ? `photo-${index}` : undefined),
+    url,
+    alt: optStr(raw?.alt),
+    w: typeof raw?.w === 'number' && Number.isFinite(raw.w) ? raw.w : undefined,
+    h: typeof raw?.h === 'number' && Number.isFinite(raw.h) ? raw.h : undefined,
+  };
+}
+
+function mergeAlbums(rawAlbums: Array<RawAlbum | null> | null | undefined): Album[] {
+  return (rawAlbums ?? []).flatMap((album, idx) => {
+    const title = optStr(album?.title);
+    if (!title) return [];
+    const photos = (album?.photos ?? []).flatMap((p, pIdx) => {
+      const normalized = normalizeAlbumPhoto(p, pIdx);
+      return normalized ? [normalized] : [];
+    });
+    if (photos.length === 0) return [];
+    const cover = normalizeAlbumPhoto(album?.cover) ?? undefined;
+    return [
+      {
+        _id: optStr(album?._id) ?? `album-${idx}`,
+        title,
+        season: normalizeSeason(album?.season),
+        year: num(album?.year, new Date().getFullYear()),
+        date: optStr(album?.date),
+        description: optStr(album?.description),
+        cover,
+        photos,
+      },
+    ];
+  });
 }
 
 function sortByOrder<T extends { order?: number }>(items: T[]): T[] {
@@ -367,6 +453,16 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
       mainOffer: resolvedMainOffer,
       otherOffers: resolvedOtherOffers,
     },
+    gallery: {
+      title: str(raw?.gallery?.title, d.gallery.title),
+      intro: str(raw?.gallery?.intro, d.gallery.intro),
+      stripTitle: str(raw?.gallery?.stripTitle, d.gallery.stripTitle),
+      viewLabel: str(raw?.gallery?.viewLabel, d.gallery.viewLabel),
+      showAllLabel: str(raw?.gallery?.showAllLabel, d.gallery.showAllLabel),
+      showLessLabel: str(raw?.gallery?.showLessLabel, d.gallery.showLessLabel),
+      maxAlbums: clampedInt(raw?.gallery?.maxAlbums, d.gallery.maxAlbums, 1, 24),
+      highlightCount: clampedInt(raw?.gallery?.highlightCount, d.gallery.highlightCount, 1, 24),
+    },
     testimonials: {
       title: str(raw?.testimonials?.title, d.testimonials.title),
       ratingSuffix: str(raw?.testimonials?.ratingSuffix, d.testimonials.ratingSuffix),
@@ -417,7 +513,8 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
 export function mergeLandingContent(raw?: RawSanityLanding | null): LandingContent {
   const mergedSite = mergeSite(raw?.site);
   const mergedHome = mergeHome(raw?.home, mergedSite);
-  return { site: mergedSite, home: mergedHome };
+  const mergedAlbums = raw == null ? defaultLandingContent.albums : mergeAlbums(raw.albums);
+  return { site: mergedSite, home: mergedHome, albums: mergedAlbums };
 }
 
 export async function fetchLandingContent(): Promise<LandingContent> {

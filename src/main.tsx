@@ -9,6 +9,7 @@ import '@/styles/trust.css';
 import '@/styles/photos.css';
 import '@/styles/programs.css';
 import '@/styles/offers.css';
+import '@/styles/gallery.css';
 import '@/styles/quotes.css';
 import '@/styles/about.css';
 import '@/styles/faq.css';

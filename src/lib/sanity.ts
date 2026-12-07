@@ -102,6 +102,16 @@ export const LANDING_QUERY = /* groq */ `{
       intro,
       offers[]{ _key, title, text, cta, isMain, order }
     },
+    gallery{
+      title,
+      intro,
+      stripTitle,
+      viewLabel,
+      showAllLabel,
+      showLessLabel,
+      maxAlbums,
+      highlightCount
+    },
     testimonials{
       title,
       ratingSuffix,
@@ -130,6 +140,26 @@ export const LANDING_QUERY = /* groq */ `{
       formTitle,
       form,
       whatsappCta
+    }
+  },
+  "albums": *[_type == "eventAlbum" && showOnSite == true && consent == true && count(photos) > 0] | order(date desc){
+    _id,
+    title,
+    season,
+    year,
+    date,
+    description,
+    "cover": cover{
+      "url": asset->url,
+      "w": asset->metadata.dimensions.width,
+      "h": asset->metadata.dimensions.height
+    },
+    "photos": photos[]{
+      _key,
+      alt,
+      "url": asset->url,
+      "w": asset->metadata.dimensions.width,
+      "h": asset->metadata.dimensions.height
     }
   }
 }`;

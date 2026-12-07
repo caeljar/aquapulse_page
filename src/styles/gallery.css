@@ -1,0 +1,449 @@
+/* --- Sección Eventos (álbumes + tira de destacadas + visor) --- */
+.gallery-strip-wrap {
+    margin-top: 2rem;
+}
+
+.gallery-strip-title {
+    color: var(--blue);
+    margin: 0 0 .9rem;
+}
+
+.gallery-strip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: .5rem .25rem 1rem;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+}
+
+.strip-item {
+    flex: 0 0 auto;
+    height: 190px;
+    min-width: 240px;
+    border: 0;
+    padding: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    cursor: pointer;
+    scroll-snap-align: start;
+    box-shadow: 0 8px 20px rgba(20, 51, 95, .1);
+    transition: transform .3s ease, box-shadow .3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.strip-item:hover {
+    transform: translateY(-6px) rotate(-1.2deg);
+    box-shadow: 0 16px 32px rgba(20, 51, 95, .2);
+}
+
+.strip-item:nth-child(even):hover {
+    transform: translateY(-6px) rotate(1.2deg);
+}
+
+.strip-item img {
+    height: 100%;
+    width: auto;
+    min-width: 240px;
+    max-width: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.strip-ph {
+    width: 250px;
+    padding: 1.1rem;
+    color: #fff;
+    text-align: left;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.strip-ph-text {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.strip-ph-text small {
+    font: 700 .78rem Figtree, sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    opacity: .88;
+}
+
+.strip-ph-text strong {
+    font: 700 1.05rem/1.25 Fraunces, serif;
+}
+
+/* Colores de marcadores por temporada */
+.season-amor {
+    background: var(--coral);
+}
+
+.season-muertos {
+    background: var(--blue);
+}
+
+.season-navidad {
+    background: var(--navy);
+}
+
+.season-otro {
+    background: #4a78b5;
+}
+
+/* Cuadrícula de tarjetas de álbum */
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+    margin-top: 2rem;
+}
+
+.album-reveal {
+    display: flex;
+}
+
+.album-card {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.album-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(20, 51, 95, .15);
+}
+
+.album-cover {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .45s ease;
+}
+
+.album-card:hover .album-cover img {
+    transform: scale(1.07);
+}
+
+.album-ph {
+    padding: 1.4rem;
+    color: #fff;
+    text-align: center;
+}
+
+.album-ph-label {
+    font: 700 1.2rem/1.25 Fraunces, serif;
+    opacity: .92;
+    transition: transform .45s ease;
+}
+
+.album-card:hover .album-ph-label {
+    transform: scale(1.07);
+}
+
+.album-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #fff;
+    color: var(--navy);
+    font: 700 .8rem Figtree, sans-serif;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(20, 51, 95, .18);
+}
+
+.album-body {
+    padding: 1.35rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.album-title {
+    color: var(--blue);
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.25rem;
+    margin: 0 0 .4rem;
+}
+
+.album-meta {
+    font-size: .92rem;
+    color: var(--ink);
+    opacity: .8;
+    margin: 0 0 1rem;
+    flex: 1;
+}
+
+.album-cta {
+    font: 700 .98rem Figtree, sans-serif;
+    color: var(--coral);
+}
+
+.gallery-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.gallery-more {
+    color: var(--navy);
+    background: transparent;
+}
+
+/* Visor a pantalla completa (Lightbox) */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(20, 51, 95, .95);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.lightbox-shell {
+    width: min(1040px, 100%);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.lightbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.lightbox-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+}
+
+.lightbox-head h3 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+}
+
+.lightbox-count {
+    font: 700 .92rem Figtree, sans-serif;
+    color: var(--sky);
+    opacity: .9;
+}
+
+.lightbox-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .35);
+    background: transparent;
+    color: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.lightbox-close:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+}
+
+.lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    flex: 1;
+}
+
+.lightbox-frame {
+    width: 100%;
+    height: min(64vh, 560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3.5rem;
+}
+
+.lightbox-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+}
+
+.lightbox-ph {
+    width: min(720px, 100%);
+    height: 100%;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: .6rem;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .2);
+}
+
+.lightbox-ph span {
+    font: 700 .88rem Figtree, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .85;
+}
+
+.lightbox-ph strong {
+    font: 700 clamp(1.2rem, 2.6vw, 1.8rem)/1.2 Fraunces, serif;
+    max-width: 30ch;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--coral);
+    color: #fff;
+    font-size: 1.9rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.lightbox-nav:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-prev {
+    left: 0;
+}
+
+.lightbox-next {
+    right: 0;
+}
+
+.lightbox-desc {
+    margin: 0 auto;
+    text-align: center;
+    color: var(--sky);
+    font-size: .96rem;
+    max-width: 64ch;
+}
+
+.lightbox-thumbs {
+    display: flex;
+    gap: .55rem;
+    overflow-x: auto;
+    justify-content: center;
+    padding: .25rem 0 .4rem;
+}
+
+.lightbox-thumb {
+    flex: 0 0 auto;
+    width: 68px;
+    height: 50px;
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    cursor: pointer;
+    opacity: .68;
+    color: #fff;
+    font: 700 .88rem Figtree, sans-serif;
+    display: grid;
+    place-items: center;
+    transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.lightbox-thumb:hover {
+    opacity: .95;
+}
+
+.lightbox-thumb.active {
+    opacity: 1;
+    border-color: var(--coral);
+    transform: translateY(-2px);
+}
+
+.lightbox-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 960px) {
+    .album-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .album-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lightbox-frame {
+        height: min(54vh, 420px);
+        padding: 0 2.75rem;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.6rem;
+    }
+
+    .lightbox-thumbs {
+        justify-content: flex-start;
+    }
+}
