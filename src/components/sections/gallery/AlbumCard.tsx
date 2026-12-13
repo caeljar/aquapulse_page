@@ -13,19 +13,15 @@ export default function AlbumCard({ album, index, viewLabel, onOpen }: AlbumCard
   const season = SEASON_META[album.season];
   const coverPhoto = album.cover?.url ? album.cover : album.photos[0];
   const coverUrl = cdnImg(coverPhoto?.url, 720);
+  const caption = album.cover?.caption || coverPhoto?.caption;
   const dateText = formatDate(album.date, album.year);
   const photoCount = album.photos.length;
   const countText = photoCount === 1 ? '1 foto' : `${photoCount} fotos`;
 
   return (
-    <Reveal i={index} className="album-reveal">
-      <button
-        type="button"
-        className="album-card"
-        onClick={(e) => onOpen(e.currentTarget)}
-        aria-label={`${album.title}, ${season.label}, ${dateText}, ${countText}`}
-      >
-        <div className={`album-cover${coverUrl ? '' : ` album-ph ${season.className}`}`}>
+    <Reveal as="article" i={index} className="album-reveal">
+      <div className="album-card">
+        <figure className={`album-cover cap-fig${coverUrl ? '' : ` album-ph ${season.className}`}`}>
           {coverUrl ? (
             <img src={coverUrl} alt="" loading="lazy" />
           ) : (
@@ -34,10 +30,20 @@ export default function AlbumCard({ album, index, viewLabel, onOpen }: AlbumCard
             </span>
           )}
           <span className="album-badge">{season.label}</span>
-        </div>
+          {caption && <figcaption className="cap-overlay">{caption}</figcaption>}
+        </figure>
 
         <div className="album-body">
-          <h3 className="album-title">{album.title}</h3>
+          <h3 className="album-title">
+            <button
+              type="button"
+              className="album-trigger"
+              onClick={(e) => onOpen(e.currentTarget)}
+              aria-label={`${album.title}, ${season.label}, ${dateText}, ${countText}`}
+            >
+              {album.title}
+            </button>
+          </h3>
           <p className="album-meta">
             {dateText} · {countText}
           </p>
@@ -45,7 +51,7 @@ export default function AlbumCard({ album, index, viewLabel, onOpen }: AlbumCard
             {viewLabel} →
           </span>
         </div>
-      </button>
+      </div>
     </Reveal>
   );
 }

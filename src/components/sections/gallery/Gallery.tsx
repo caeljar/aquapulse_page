@@ -36,7 +36,7 @@ export default function Gallery() {
     <section className="sky pt-s gallery" id="eventos">
       <div className="wrap">
         <h2>{gallery.title}</h2>
-        <p>{gallery.intro}</p>
+        <p className="prose">{gallery.intro}</p>
 
         <PhotoStrip
           title={gallery.stripTitle}

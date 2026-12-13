@@ -136,6 +136,7 @@ export interface SiteConfig {
   nav: NavItem[];
   footerDescription: string;
   privacyLabel: string;
+  loadingLabel: string;
   seo: SiteSeo;
 }
 
@@ -170,13 +171,17 @@ export interface FacilityPhoto {
   _key: string;
   url?: string;
   alt: string;
-  caption: string;
+  caption?: string;
+  placeholder?: string;
+  objectPosition?: string;
 }
 
 export interface FacilitiesContent {
   title: string;
   intro: string;
   images: FacilityPhoto[];
+  showMoreLabel: string;
+  showLessLabel: string;
 }
 
 export interface ProgramsContent {
@@ -187,6 +192,7 @@ export interface ProgramsContent {
 }
 
 export interface OffersContent {
+  enabled: boolean;
   title: string;
   intro?: string;
   mainOffer: Offer;
@@ -246,6 +252,7 @@ export interface AlbumPhoto {
   _key?: string;
   url?: string;
   alt?: string;
+  caption?: string;
   w?: number;
   h?: number;
 }
@@ -262,6 +269,7 @@ export interface Album {
 }
 
 export interface GallerySection {
+  enabled: boolean;
   title: string;
   intro: string;
   stripTitle: string;
@@ -289,4 +297,5 @@ export interface LandingContent {
   site: SiteConfig;
   home: HomeContent;
   albums: Album[];
+  source?: 'sanity' | 'fallback';
 }

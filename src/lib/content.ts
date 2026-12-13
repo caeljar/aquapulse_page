@@ -42,6 +42,7 @@ interface RawSiteSettings {
   nav?: Array<Partial<NavItem>> | null;
   footerDescription?: string | null;
   privacyLabel?: string | null;
+  loadingLabel?: string | null;
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
@@ -72,6 +73,8 @@ interface RawHomePage {
   facilities?: {
     title?: string | null;
     intro?: string | null;
+    showMoreLabel?: string | null;
+    showLessLabel?: string | null;
     images?: Array<SanityImageField> | null;
   } | null;
   programs?: {
@@ -81,11 +84,13 @@ interface RawHomePage {
     programs?: Array<Partial<Program>> | null;
   } | null;
   offers?: {
+    enabled?: boolean | null;
     title?: string | null;
     intro?: string | null;
     offers?: Array<Partial<Offer>> | null;
   } | null;
   gallery?: {
+    enabled?: boolean | null;
     title?: string | null;
     intro?: string | null;
     stripTitle?: string | null;
@@ -135,6 +140,7 @@ interface RawHomePage {
 interface RawAlbumPhoto {
   _key?: string | null;
   alt?: string | null;
+  caption?: string | null;
   url?: string | null;
   w?: number | null;
   h?: number | null;
@@ -192,6 +198,7 @@ function normalizeAlbumPhoto(raw: RawAlbumPhoto | null | undefined, index?: numb
     _key: optStr(raw?._key) ?? (index !== undefined ? `photo-${index}` : undefined),
     url,
     alt: optStr(raw?.alt),
+    caption: optStr(raw?.caption),
     w: typeof raw?.w === 'number' && Number.isFinite(raw.w) ? raw.w : undefined,
     h: typeof raw?.h === 'number' && Number.isFinite(raw.h) ? raw.h : undefined,
   };
@@ -286,6 +293,7 @@ function mergeSite(raw?: RawSiteSettings | null): SiteConfig {
     nav: validNav.length > 0 ? validNav : d.nav,
     footerDescription: str(raw?.footerDescription, d.footerDescription),
     privacyLabel: str(raw?.privacyLabel, d.privacyLabel),
+    loadingLabel: str(raw?.loadingLabel, d.loadingLabel),
     seo: {
       metaTitle: str(raw?.seo?.metaTitle, d.seo.metaTitle),
       metaDescription: str(raw?.seo?.metaDescription, d.seo.metaDescription),
@@ -315,17 +323,23 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
     ...d.trust.items.slice(1),
   ];
 
-  // Facilities images
+  // Facilities images (square ceramic tiles honoring Sanity hotspot)
   const rawFacilityPhotos: FacilityPhoto[] = (raw?.facilities?.images ?? []).flatMap((img, i) => {
-    const url = buildImageUrl(img, { width: 960, height: 720, fit: 'crop' });
+    const url = buildImageUrl(img, { width: 900, height: 900, fit: 'crop' });
     if (!url) return [];
-    const caption = optStr(img.caption) ?? optStr(img.alt) ?? `Instalación ${i + 1}`;
+    const caption = optStr(img.caption);
+    const hotspot = img.hotspot;
+    const objectPosition =
+      hotspot && typeof hotspot.x === 'number' && typeof hotspot.y === 'number'
+        ? `${Math.round(hotspot.x * 100)}% ${Math.round(hotspot.y * 100)}%`
+        : undefined;
     return [
       {
         _key: img._key ?? `facility-img-${i}`,
         url,
-        alt: optStr(img.alt) ?? caption,
+        alt: optStr(img.alt) ?? caption ?? `Instalación ${i + 1}`,
         caption,
+        objectPosition,
       },
     ];
   });
@@ -440,6 +454,8 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
       title: str(raw?.facilities?.title, d.facilities.title),
       intro: str(raw?.facilities?.intro, d.facilities.intro),
       images: rawFacilityPhotos.length > 0 ? rawFacilityPhotos : d.facilities.images,
+      showMoreLabel: str(raw?.facilities?.showMoreLabel, d.facilities.showMoreLabel),
+      showLessLabel: str(raw?.facilities?.showLessLabel, d.facilities.showLessLabel),
     },
     programs: {
       title: str(raw?.programs?.title, d.programs.title),
@@ -448,12 +464,14 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
       programs: rawPrograms.length > 0 ? rawPrograms : d.programs.programs,
     },
     offers: {
+      enabled: raw?.offers?.enabled !== false,
       title: str(raw?.offers?.title, d.offers.title),
       intro: optStr(raw?.offers?.intro),
       mainOffer: resolvedMainOffer,
       otherOffers: resolvedOtherOffers,
     },
     gallery: {
+      enabled: raw?.gallery?.enabled !== false,
       title: str(raw?.gallery?.title, d.gallery.title),
       intro: str(raw?.gallery?.intro, d.gallery.intro),
       stripTitle: str(raw?.gallery?.stripTitle, d.gallery.stripTitle),
@@ -514,7 +532,13 @@ export function mergeLandingContent(raw?: RawSanityLanding | null): LandingConte
   const mergedSite = mergeSite(raw?.site);
   const mergedHome = mergeHome(raw?.home, mergedSite);
   const mergedAlbums = raw == null ? defaultLandingContent.albums : mergeAlbums(raw.albums);
-  return { site: mergedSite, home: mergedHome, albums: mergedAlbums };
+  const hasLiveDoc = Boolean(raw?.site || raw?.home || (raw?.albums && raw.albums.length > 0));
+  return {
+    site: mergedSite,
+    home: mergedHome,
+    albums: mergedAlbums,
+    source: hasLiveDoc ? 'sanity' : 'fallback',
+  };
 }
 
 export async function fetchLandingContent(): Promise<LandingContent> {

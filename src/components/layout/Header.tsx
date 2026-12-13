@@ -3,9 +3,15 @@ import Button from '@/components/ui/Button';
 import { useContent } from '@/context/ContentContext';
 
 export default function Header() {
-  const { site, albums } = useContent();
-  const navItems =
-    albums.length > 0 ? site.nav : site.nav.filter((item) => item.href !== '#eventos');
+  const { site, home, albums } = useContent();
+  const showOffers = home.offers.enabled;
+  const showEvents = home.gallery.enabled && albums.length > 0;
+
+  const navItems = site.nav.filter((item) => {
+    if (item.href === '#ofertas' && !showOffers) return false;
+    if (item.href === '#eventos' && !showEvents) return false;
+    return true;
+  });
 
   return (
     <header className="top">

@@ -10,11 +10,11 @@ export default function Offers() {
     <section className="pt-s" id="ofertas">
       <div className="wrap">
         <h2>{offers.title}</h2>
-        {offers.intro && <p>{offers.intro}</p>}
+        {offers.intro && <p className="prose">{offers.intro}</p>}
         <div className="offers">
           <Reveal className="offer big">
             <b>{offers.mainOffer.title}</b>
-            <p>{offers.mainOffer.text}</p>
+            <p className="prose">{offers.mainOffer.text}</p>
             <Button href="#contacto" variant="">
               {offers.mainOffer.cta ?? 'Reservar ahora'}
             </Button>
@@ -22,7 +22,7 @@ export default function Offers() {
           {offers.otherOffers.map((o, i) => (
             <Reveal key={o._key ?? o.title} i={i + 1} className="offer">
               <h3>{o.title}</h3>
-              <p>{o.text}</p>
+              <p className="prose">{o.text}</p>
             </Reveal>
           ))}
         </div>

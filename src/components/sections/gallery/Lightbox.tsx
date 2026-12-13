@@ -156,7 +156,7 @@ export default function Lightbox({
           )}
         </div>
 
-        {album.description && <p className="lightbox-desc">{album.description}</p>}
+        {album.description && <p className="lightbox-desc prose">{album.description}</p>}
 
         {total > 1 && (
           <div className="lightbox-thumbs" role="tablist" aria-label="Miniaturas del álbum">

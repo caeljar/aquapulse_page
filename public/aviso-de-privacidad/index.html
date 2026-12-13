@@ -144,6 +144,22 @@
       margin: 0 0 1rem;
     }
 
+    .prose {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .prose {
+        text-align: left;
+        hyphens: none;
+        -webkit-hyphens: none;
+      }
+    }
+
     .lead {
       font-size: 1.08rem;
       padding-bottom: 1.25rem;
@@ -248,7 +264,7 @@
   <main>
     <div class="wrap">
       <article class="card">
-        <p class="lead">
+        <p class="lead prose">
           <strong>Luis Fernando Gómez Cortés</strong> (operando comercialmente como
           <strong>Club Azulejo Escuela de Natación</strong>), con domicilio en Pernambuco 790,
           Colonia Lindavista, C.P. 07300, Alcaldía Gustavo A. Madero, Ciudad de México, es
@@ -257,31 +273,31 @@
         </p>
 
         <h2>¿Qué datos recabamos?</h2>
-        <p>
+        <p class="prose">
           Únicamente datos de identificación y contacto: nombre completo, número telefónico
           (WhatsApp), correo electrónico y edad de la persona interesada en tomar clases.
         </p>
-        <p class="note-box">
+        <p class="note-box prose">
           No recabamos datos personales sensibles a través de este sitio web.
         </p>
 
         <h2>¿Para qué usamos tus datos?</h2>
-        <p>Tus datos serán utilizados exclusivamente para:</p>
+        <p class="prose">Tus datos serán utilizados exclusivamente para:</p>
         <ul>
-          <li>Atender dudas y solicitudes de información sobre clases, horarios y costos.</li>
-          <li>Agendar clases muestra o recorridos por las instalaciones.</li>
-          <li>Dar seguimiento a procesos de inscripción.</li>
+          <li class="prose">Atender dudas y solicitudes de información sobre clases, horarios y costos.</li>
+          <li class="prose">Agendar clases muestra o recorridos por las instalaciones.</li>
+          <li class="prose">Dar seguimiento a procesos de inscripción.</li>
         </ul>
 
         <h2>Transferencia de datos</h2>
-        <p>
+        <p class="prose">
           Tus datos personales no serán vendidos ni compartidos con terceros para fines
           publicitarios (sujeto a las políticas de privacidad de las plataformas de mensajería y
           contacto externas utilizadas).
         </p>
 
         <h2>Derechos ARCO</h2>
-        <p>
+        <p class="prose">
           Puedes solicitar en cualquier momento el acceso, rectificación, cancelación u oposición
           (Derechos ARCO) respecto al uso de tus datos enviando un correo a
           <a class="mail" href="mailto:clubazulejo@gmail.com?subject=Derechos%20ARCO">clubazulejo@gmail.com</a>

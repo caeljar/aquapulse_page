@@ -1,4 +1,5 @@
-// Inserta el HTML renderizado de React, metadatos SEO de Sanity, datos iniciales y JSON-LD en dist/index.html.
+// Injects SSR React HTML, Sanity SEO metadata, initial hydration payload, JSON-LD,
+// robots.txt, and sitemap.xml into dist/.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,7 +20,11 @@ const { render } = await import(pathToFileURL(path.resolve('.ssr/entry-server.js
 const file = 'dist/index.html';
 const { html, jsonLd, content, siteUrl, seo, siteName } = await render();
 
-const canonicalUrl = `${siteUrl}/`;
+const normalizedBase = siteUrl.replace(/\/+$/, '');
+const canonicalUrl = `${normalizedBase}/`;
+const sitemapUrl = `${normalizedBase}/sitemap.xml`;
+const lastmod = new Date().toISOString().slice(0, 10);
+
 const safeTitle = escapeHtml(seo.metaTitle);
 const safeDesc = escapeHtml(seo.metaDescription);
 const safeSiteName = escapeHtml(siteName);
@@ -68,8 +73,23 @@ const out = fs
   );
 
 fs.writeFileSync(file, out);
+
+// Single source of truth for robots.txt and sitemap.xml (excludes noindex /aviso-de-privacidad/)
+fs.writeFileSync(
+  'dist/robots.txt',
+  `User-agent: *\nAllow: /\nSitemap: ${sitemapUrl}\n`,
+);
 fs.writeFileSync(
   'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${safeCanonical}</loc></url></urlset>\n`,
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '  <url>',
+    `    <loc>${safeCanonical}</loc>`,
+    `    <lastmod>${lastmod}</lastmod>`,
+    '  </url>',
+    '</urlset>',
+    '',
+  ].join('\n'),
 );
-console.log('Prerender listo: dist/index.html + sitemap.xml');
+console.log('Prerender complete: dist/index.html + robots.txt + sitemap.xml');

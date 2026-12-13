@@ -62,6 +62,7 @@ export const LANDING_QUERY = /* groq */ `{
     nav[]{ _key, label, href },
     footerDescription,
     privacyLabel,
+    loadingLabel,
     seo{
       metaTitle,
       metaDescription,
@@ -82,6 +83,8 @@ export const LANDING_QUERY = /* groq */ `{
     facilities{
       title,
       intro,
+      showMoreLabel,
+      showLessLabel,
       images[]{
         _key,
         alt,
@@ -98,11 +101,13 @@ export const LANDING_QUERY = /* groq */ `{
       programs[]{ _key, title, age, text, price, schedule, featured, tag, order }
     },
     offers{
+      enabled,
       title,
       intro,
       offers[]{ _key, title, text, cta, isMain, order }
     },
     gallery{
+      enabled,
       title,
       intro,
       stripTitle,
@@ -150,6 +155,8 @@ export const LANDING_QUERY = /* groq */ `{
     date,
     description,
     "cover": cover{
+      alt,
+      caption,
       "url": asset->url,
       "w": asset->metadata.dimensions.width,
       "h": asset->metadata.dimensions.height
@@ -157,6 +164,7 @@ export const LANDING_QUERY = /* groq */ `{
     "photos": photos[]{
       _key,
       alt,
+      caption,
       "url": asset->url,
       "w": asset->metadata.dimensions.width,
       "h": asset->metadata.dimensions.height

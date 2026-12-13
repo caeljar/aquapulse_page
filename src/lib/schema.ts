@@ -31,13 +31,17 @@ export function localBusinessSchema(content: LandingContent = defaultLandingCont
           '@type': 'OfferCatalog',
           name: 'Programas de natación',
           itemListElement: [
-            {
-              '@type': 'Offer',
-              name: home.offers.mainOffer.title,
-              price: '0',
-              priceCurrency: 'MXN',
-              itemOffered: { '@type': 'Service', name: 'Clase muestra de natación' },
-            },
+            ...(home.offers.enabled
+              ? [
+                  {
+                    '@type': 'Offer',
+                    name: home.offers.mainOffer.title,
+                    price: '0',
+                    priceCurrency: 'MXN',
+                    itemOffered: { '@type': 'Service', name: 'Clase muestra de natación' },
+                  },
+                ]
+              : []),
             ...home.programs.programs.map((p) => ({
               '@type': 'Offer',
               itemOffered: { '@type': 'Service', name: p.title },

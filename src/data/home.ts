@@ -32,6 +32,7 @@ export const defaultSiteConfig: SiteConfig = {
   nav: nav.map((item, i) => ({ _key: `nav-${i}`, ...item })),
   footerDescription: 'Clases de natación para niños y adultos mayores en Lindavista, CDMX.',
   privacyLabel: 'Privacidad',
+  loadingLabel: 'Cargando',
   seo: {
     metaTitle: 'Club Azulejo | Escuela de natación en Lindavista, CDMX',
     metaDescription:
@@ -81,10 +82,27 @@ export const defaultHomeContent: HomeContent = {
     intro:
       '[Describe la alberca: medidas, profundidades, vestidores, área para familias, estacionamiento. Texto pendiente del club.]',
     images: [
-      { _key: 'photo-0', alt: 'Alberca principal', caption: '[Foto: alberca principal]' },
-      { _key: 'photo-1', alt: 'Vestidores', caption: '[Foto: vestidores]' },
-      { _key: 'photo-2', alt: 'Área de espera', caption: '[Foto: área de espera]' },
+      {
+        _key: 'photo-0',
+        alt: 'Alberca principal',
+        caption: 'Alberca principal climatizada todo el año',
+        placeholder: '[Foto: alberca principal]',
+      },
+      {
+        _key: 'photo-1',
+        alt: 'Vestidores',
+        caption: 'Vestidores amplios y seguros para familias',
+        placeholder: '[Foto: vestidores]',
+      },
+      {
+        _key: 'photo-2',
+        alt: 'Área de espera',
+        caption: 'Área de espera con vista directa a la alberca',
+        placeholder: '[Foto: área de espera]',
+      },
     ],
+    showMoreLabel: 'Ver más',
+    showLessLabel: 'Ver menos',
   },
   programs: {
     title: 'Programas de natación para niños y adultos mayores',
@@ -93,11 +111,13 @@ export const defaultHomeContent: HomeContent = {
     programs: programs.map((p, i) => ({ _key: `program-${i}`, ...p })),
   },
   offers: {
+    enabled: true,
     title: 'Ofertas y promociones del Club Azulejo',
     mainOffer: { _key: 'offer-main', ...mainOffer, isMain: true },
     otherOffers: otherOffers.map((o, i) => ({ _key: `offer-${i}`, ...o })),
   },
   gallery: {
+    enabled: true,
     title: 'Eventos en el Club Azulejo',
     intro:
       'Navidad, Día de Muertos, Amor y Amistad y nuestras muestras en la alberca: revive los momentos que compartimos en familia.',
@@ -171,4 +191,5 @@ export const defaultLandingContent: LandingContent = {
   site: defaultSiteConfig,
   home: defaultHomeContent,
   albums: fallbackAlbums,
+  source: 'fallback',
 };

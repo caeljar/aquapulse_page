@@ -1,10 +1,24 @@
 import { useEffect, useRef, type CSSProperties, type ElementType, type HTMLAttributes } from 'react';
 
-type Props = HTMLAttributes<HTMLElement> & { as?: ElementType; i?: number };
+type Props = HTMLAttributes<HTMLElement> & {
+  as?: ElementType;
+  i?: number;
+  threshold?: number;
+  rootMargin?: string;
+};
 
-/** Envuelve cualquier elemento y lo anima al entrar en pantalla. */
-export default function Reveal({ as: Tag = 'div', i = 0, className = '', children, ...rest }: Props) {
+/** Wraps an element and triggers its fade-in reveal when it enters the viewport. */
+export default function Reveal({
+  as: Tag = 'div',
+  i = 0,
+  threshold = 0.15,
+  rootMargin = '0px',
+  className = '',
+  children,
+  ...rest
+}: Props) {
   const ref = useRef<HTMLElement>(null);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -12,11 +26,27 @@ export default function Reveal({ as: Tag = 'div', i = 0, className = '', childre
       el.classList.add('in');
       return;
     }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); }
-    }, { threshold: 0.15 });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('in');
+          io.disconnect();
+        }
+      },
+      { threshold, rootMargin },
+    );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  return <Tag ref={ref} className={`rv ${className}`.trim()} style={{ '--i': i } as CSSProperties} {...rest}>{children}</Tag>;
+  }, [rootMargin, threshold]);
+
+  return (
+    <Tag
+      ref={ref}
+      className={`rv ${className}`.trim()}
+      style={{ '--i': i } as CSSProperties}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
 }

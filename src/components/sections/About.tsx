@@ -40,7 +40,11 @@ function renderPortableBlock(block: PortableTextBlock, idx: number): ReactNode {
     case 'blockquote':
       return <blockquote key={key}>{children}</blockquote>;
     default:
-      return <p key={key}>{children}</p>;
+      return (
+        <p key={key} className="prose">
+          {children}
+        </p>
+      );
   }
 }
 
@@ -55,7 +59,11 @@ export default function About() {
           <h2>{about.title}</h2>
           {about.body && about.body.length > 0
             ? about.body.map((block, i) => renderPortableBlock(block, i))
-            : about.fallbackParagraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+            : about.fallbackParagraphs.map((paragraph, i) => (
+                <p key={i} className="prose">
+                  {paragraph}
+                </p>
+              ))}
           {about.imageUrl && (
             <img
               className="about-img"

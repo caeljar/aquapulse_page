@@ -19,32 +19,42 @@ export default function PhotoStrip({ title, albums, count, onSelect }: PhotoStri
         {highlights.map((item) => {
           const src = cdnImg(item.photo.url, 480);
           const season = SEASON_META[item.album.season];
-          const label = item.photo.alt || `${item.album.title} — foto ${item.photoIndex + 1}`;
+          const label =
+            item.photo.caption ||
+            item.photo.alt ||
+            `${item.album.title} — foto ${item.photoIndex + 1}`;
 
           return (
-            <button
+            <figure
               key={item.key}
-              type="button"
               role="listitem"
-              className={`strip-item${src ? '' : ` strip-ph ${season.className}`}`}
-              aria-label={`Abrir ${label}`}
-              onClick={(e) => onSelect(item.albumIndex, item.photoIndex, e.currentTarget)}
+              className={`strip-item cap-fig${src ? '' : ` strip-ph ${season.className}`}`}
             >
-              {src ? (
-                <img
-                  src={src}
-                  alt={item.photo.alt || item.album.title}
-                  loading="lazy"
-                  width={item.photo.w}
-                  height={item.photo.h}
-                />
-              ) : (
-                <span className="strip-ph-text">
-                  <small>{season.label}</small>
-                  <strong>{item.photo.alt || item.album.title}</strong>
-                </span>
+              <button
+                type="button"
+                className="strip-trigger"
+                aria-label={`Abrir ${label}`}
+                onClick={(e) => onSelect(item.albumIndex, item.photoIndex, e.currentTarget)}
+              >
+                {src ? (
+                  <img
+                    src={src}
+                    alt={item.photo.alt || item.album.title}
+                    loading="lazy"
+                    width={item.photo.w}
+                    height={item.photo.h}
+                  />
+                ) : (
+                  <span className="strip-ph-text">
+                    <small>{season.label}</small>
+                    <strong>{item.photo.alt || item.album.title}</strong>
+                  </span>
+                )}
+              </button>
+              {item.photo.caption && (
+                <figcaption className="cap-overlay">{item.photo.caption}</figcaption>
               )}
-            </button>
+            </figure>
           );
         })}
       </div>

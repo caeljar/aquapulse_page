@@ -1,9 +1,212 @@
-.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;margin-top:1.8rem}
-.ph{aspect-ratio:4/3;border-radius:22px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:700;color:var(--blue);background:linear-gradient(135deg,#cfe3f3,#a6c9e6)}
-.ph:first-child{grid-row:span 1}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff88 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite}
-.ph.has-img{padding:0}
-.ph.has-img::after{display:none}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-@media(max-width:700px){.gal{grid-template-columns:1fr}}
+/* Ceramic tile wall (azulejos) layout for Facilities */
+.tile-wall {
+    display: grid;
+    grid-auto-flow: dense;
+    gap: 6px;
+    padding: 6px;
+    margin-top: 1.8rem;
+    background: var(--line);
+    border-radius: 14px;
+}
+
+.tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 7px;
+    position: relative;
+    overflow: hidden;
+    background: var(--sky);
+    display: grid;
+    place-items: center;
+    transition: opacity .32s ease, transform .32s ease, box-shadow .28s ease;
+    transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+/* Subtle ceramic glaze: inset 1px white highlight + soft inner bottom navy shade */
+.tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(20, 51, 95, .14);
+}
+
+.tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(20, 51, 95, .18);
+    z-index: 2;
+}
+
+.tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tile-ph {
+    padding: 1rem;
+    text-align: center;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.tile-ph-label {
+    font: 700 1rem/1.3 Figtree, system-ui, sans-serif;
+}
+
+/* --- Desktop layout by exact photo count (1 to 12, zero holes/orphans) --- */
+.tile-wall[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+.tile-wall[data-count="1"] .tile {
+    aspect-ratio: 16 / 9;
+}
+
+.tile-wall[data-count="2"],
+.tile-wall[data-count="4"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.tile-wall[data-count="3"],
+.tile-wall[data-count="6"] {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tile-wall[data-count="3"] .tile:first-child,
+.tile-wall[data-count="6"] .tile:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.tile-wall[data-count="5"] {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.tile-wall[data-count="5"] .tile:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* 7+ photos: 3-column desktop visual grid built on a 6-column baseline so no orphans occur */
+.tile-wall[data-count="7"],
+.tile-wall[data-count="8"],
+.tile-wall[data-count="9"],
+.tile-wall[data-count="10"],
+.tile-wall[data-count="11"],
+.tile-wall[data-count="12"] {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.tile-wall[data-count="7"] .tile,
+.tile-wall[data-count="8"] .tile,
+.tile-wall[data-count="9"] .tile,
+.tile-wall[data-count="10"] .tile,
+.tile-wall[data-count="11"] .tile,
+.tile-wall[data-count="12"] .tile {
+    grid-column: span 2;
+}
+
+.tile-wall[data-count="7"] .tile:first-child,
+.tile-wall[data-count="8"] .tile:first-child,
+.tile-wall[data-count="9"] .tile:first-child,
+.tile-wall[data-count="10"] .tile:first-child,
+.tile-wall[data-count="11"] .tile:first-child,
+.tile-wall[data-count="12"] .tile:first-child {
+    grid-column: span 4;
+    grid-row: span 2;
+}
+
+/* Balance trailing rows on 7, 8, 10, 11 with half-width (span 3) tiles matching 3:2 row height */
+.tile-wall[data-count="7"] .tile:nth-child(n + 4),
+.tile-wall[data-count="8"] .tile:nth-child(n + 7),
+.tile-wall[data-count="10"] .tile:nth-child(n + 7),
+.tile-wall[data-count="11"] .tile:nth-child(n + 10) {
+    grid-column: span 3;
+    aspect-ratio: 3 / 2;
+}
+
+/* Mobile "Ver más" button (hidden on tablet/desktop) */
+.tile-toggle-wrap {
+    display: none;
+    margin-top: 1.4rem;
+    justify-content: center;
+}
+
+.tile-toggle {
+    color: var(--navy);
+    background: transparent;
+}
+
+/* Tablet & Mobile: 2 columns, zero orphans */
+@media (max-width: 900px) {
+    .tile-wall[data-count="3"],
+    .tile-wall[data-count="5"],
+    .tile-wall[data-count="6"],
+    .tile-wall[data-count="7"],
+    .tile-wall[data-count="8"],
+    .tile-wall[data-count="9"],
+    .tile-wall[data-count="10"],
+    .tile-wall[data-count="11"],
+    .tile-wall[data-count="12"] {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tile-wall[data-count] .tile {
+        grid-column: span 1;
+        grid-row: span 1;
+        aspect-ratio: 1 / 1;
+    }
+
+    .tile-wall[data-count="1"] .tile {
+        aspect-ratio: 16 / 9;
+    }
+
+    /* Odd totals get a full-width hero first tile so remaining pairs align cleanly */
+    .tile-wall[data-count="3"] .tile:first-child,
+    .tile-wall[data-count="5"] .tile:first-child,
+    .tile-wall[data-count="7"] .tile:first-child,
+    .tile-wall[data-count="9"] .tile:first-child,
+    .tile-wall[data-count="11"] .tile:first-child {
+        grid-column: span 2;
+        aspect-ratio: 2 / 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .tile-toggle-wrap {
+        display: flex;
+    }
+
+    .tile-wall:not(.is-expanded) .tile-extra {
+        display: none;
+    }
+
+    /* When collapsed to 5 visible tiles (odd), make tile 1 span 2 cols so tiles 2–5 form 2 clean rows */
+    .tile-wall:not(.is-expanded)[data-count="6"] .tile:first-child,
+    .tile-wall:not(.is-expanded)[data-count="8"] .tile:first-child,
+    .tile-wall:not(.is-expanded)[data-count="10"] .tile:first-child,
+    .tile-wall:not(.is-expanded)[data-count="12"] .tile:first-child {
+        grid-column: span 2;
+        aspect-ratio: 2 / 1;
+    }
+
+    .tile-wall.is-expanded .tile-extra {
+        opacity: 1;
+        transform: none;
+        animation: tileReveal .32s ease both;
+    }
+}
+
+@keyframes tileReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

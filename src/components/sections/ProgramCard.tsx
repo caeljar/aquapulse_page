@@ -16,7 +16,7 @@ export default function ProgramCard({
       {p.tag && <span className="tag">{p.tag}</span>}
       <span className="age">{p.age}</span>
       <h3>{p.title}</h3>
-      <p>{p.text}</p>
+      <p className="prose">{p.text}</p>
       <div className="price">{p.price}</div>
       <div className="meta">{p.schedule}</div>
       <Button href="#contacto">{ctaLabel}</Button>

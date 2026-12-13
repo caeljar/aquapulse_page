@@ -1,7 +1,7 @@
 export const site = {
   name: 'Club Azulejo Escuela de Natación',
   short: 'Club Azulejo',
-  url: 'https://www.TUDOMINIO.com',
+  url: 'https://www.clubazulejo.com',
   phone: '[00 0000 0000]',
   phoneHref: '+520000000000',
   whatsapp: '520000000000',
