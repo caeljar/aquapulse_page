@@ -234,6 +234,7 @@ export interface ContactContent {
   form: {
     nameLabel: string;
     phoneLabel: string;
+    emailLabel: string;
     programLabel: string;
     programPlaceholder: string;
     programOptions: string[];

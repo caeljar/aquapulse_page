@@ -169,6 +169,7 @@ export const defaultHomeContent: HomeContent = {
     form: {
       nameLabel: 'Nombre',
       phoneLabel: 'Teléfono o WhatsApp',
+      emailLabel: 'Correo electrónico',
       programLabel: 'Me interesa',
       programPlaceholder: 'Selecciona una opción',
       programOptions: [

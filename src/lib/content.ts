@@ -124,6 +124,7 @@ interface RawHomePage {
     form?: {
       nameLabel?: string | null;
       phoneLabel?: string | null;
+      emailLabel?: string | null;
       programLabel?: string | null;
       programPlaceholder?: string | null;
       programOptions?: Array<string | null> | null;
@@ -507,6 +508,7 @@ function mergeHome(raw: RawHomePage | null | undefined, mergedSite: SiteConfig):
       form: {
         nameLabel: str(raw?.contact?.form?.nameLabel, d.contact.form.nameLabel),
         phoneLabel: str(raw?.contact?.form?.phoneLabel, d.contact.form.phoneLabel),
+        emailLabel: str(raw?.contact?.form?.emailLabel, d.contact.form.emailLabel),
         programLabel: str(raw?.contact?.form?.programLabel, d.contact.form.programLabel),
         programPlaceholder: str(
           raw?.contact?.form?.programPlaceholder,

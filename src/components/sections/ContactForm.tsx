@@ -61,6 +61,10 @@ export default function ContactForm() {
         <input name="telefono" type="tel" autoComplete="tel" required />
       </label>
       <label>
+        {form.emailLabel}
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label>
         {form.programLabel}
         <select name="programa" required>
           <option value="">{form.programPlaceholder}</option>
